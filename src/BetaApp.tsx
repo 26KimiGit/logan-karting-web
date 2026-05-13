@@ -247,13 +247,19 @@ const Hero = () => {
 };
 
 const PitWalk = () => {
+  const [activeGarage, setActiveGarage] = React.useState<number | null>(null);
   const cleanImg = '/fotky/Garáž/pit_walk.png';
+  
   const garages = [
-    { id: 'PIT_BOX_01', label: 'TRAŤ', href: '#track' },
-    { id: 'PIT_BOX_02', label: 'CENNÍK', href: '#pricing' },
-    { id: 'PIT_BOX_03', label: 'GALÉRIA', href: '#gallery' },
-    { id: 'PIT_BOX_04', label: 'REBRÍČEK', href: '#leaderboard' },
+    { id: 'track', label: 'TRAŤ', component: <TechHighlights /> },
+    { id: 'pricing', label: 'CENNÍK', component: <Pricing /> },
+    { id: 'gallery', label: 'GALÉRIA', component: <Gallery /> },
+    { id: 'leaderboard', label: 'REBRÍČEK', component: <Leaderboard /> },
   ];
+
+  const handleGarageClick = (index: number) => {
+    setActiveGarage(activeGarage === index ? null : index);
+  };
 
   return (
     <section style={{ 
@@ -262,43 +268,71 @@ const PitWalk = () => {
       borderTop: '2px solid var(--color-accent-lines)',
       borderBottom: '2px solid var(--color-accent-lines)',
       position: 'relative',
-      padding: 0 
+      padding: 0,
+      height: '90vh'
     }}>
-      {/* SECTION HEADER OVERLAY */}
+      {/* SECTION HEADER OVERLAY - Fades out when garage is active */}
       <div style={{ 
         position: 'absolute', 
         top: '40px', 
         left: '5%', 
         zIndex: 25, 
         pointerEvents: 'none',
-        textShadow: '0 0 20px rgba(0,0,0,0.8)'
+        textShadow: '0 0 20px rgba(0,0,0,0.8)',
+        opacity: activeGarage !== null ? 0 : 1,
+        transition: 'opacity 0.5s ease'
       }}>
         <h2 style={{ fontSize: '4rem', fontWeight: 950, fontStyle: 'italic', lineHeight: 1, color: 'white' }}>PIT LANE WALK</h2>
+        <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// CLICK_TO_ENTER_GARAGE</div>
       </div>
+
+      {/* CLOSE BUTTON - Appears when zoomed in */}
+      {activeGarage !== null && (
+        <button 
+          onClick={() => setActiveGarage(null)}
+          style={{
+            position: 'absolute',
+            top: '20px',
+            right: '20px',
+            zIndex: 100,
+            background: 'var(--color-primary)',
+            color: 'black',
+            padding: '10px 20px',
+            fontWeight: 900,
+            border: 'none',
+            cursor: 'pointer',
+            boxShadow: '0 0 20px var(--color-primary-glow)'
+          }}
+        >
+          CLOSE_X
+        </button>
+      )}
 
       {/* SEAMLESS PANORAMIC SCROLL AREA */}
       <div style={{ 
         display: 'flex', 
-        overflowX: 'auto', 
+        overflowX: activeGarage !== null ? 'hidden' : 'auto', 
         scrollbarWidth: 'none',
         msOverflowStyle: 'none',
         WebkitOverflowScrolling: 'touch',
         gap: 0,
-        padding: 0
+        padding: 0,
+        height: '100%'
       }}>
         {garages.map((garage, i) => (
           <div 
             key={i} 
-            onClick={() => document.getElementById(garage.href.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => handleGarageClick(i)}
             style={{ 
               minWidth: '100vw', 
-              height: '85vh', 
+              height: '100%', 
               flexShrink: 0,
               position: 'relative',
               overflow: 'hidden',
-              margin: 0,
-              padding: 0,
-              cursor: 'pointer'
+              cursor: activeGarage === null ? 'pointer' : 'default',
+              transition: 'transform 0.8s cubic-bezier(0.7, 0, 0.3, 1)',
+              transform: activeGarage === i ? 'scale(1.8) translateY(10%)' : 'scale(1)',
+              zIndex: activeGarage === i ? 50 : 1
             }}
           >
             {/* BASE CLEAN IMAGE */}
@@ -309,46 +343,56 @@ const PitWalk = () => {
                 width: '100%', 
                 height: '100%', 
                 objectFit: 'cover', 
-                display: 'block',
-                transform: 'scale(1.01)'
+                display: 'block'
               }} 
             />
 
-            {/* EDGE VIGNETTE */}
+            {/* GARAGE CONTENT (Inside the dark space) */}
             <div style={{
               position: 'absolute',
-              inset: 0,
-              zIndex: 5,
-              background: 'linear-gradient(to right, #050707 0%, rgba(5,7,7,0.8) 5%, transparent 20%, transparent 80%, rgba(5,7,7,0.8) 95%, #050707 100%)',
-              pointerEvents: 'none'
-            }}></div>
-
-            {/* DEFINED BOUNDARY FOR GARAGE DOOR SLATS */}
-            <div style={{
-              position: 'absolute',
-              top: '52%',     // Top edge of the black slats
-              height: '20%',   // Height of the black slat area
-              left: '50.5%',   // Centered horizontally on the door (slight offset for photo perspective)
-              width: '68%',    // Bounded width of the door slats
+              top: '52%',
+              left: '50.5%',
+              width: '68%',
+              height: '35%',
               transform: 'translateX(-50%) skewY(-1deg)',
+              background: '#050707',
+              zIndex: 5,
+              overflow: 'auto',
+              display: activeGarage === i ? 'block' : 'none',
+              padding: '20px',
+              border: '1px solid rgba(0, 161, 156, 0.3)'
+            }}>
+                {/* We wrap the component in a scaled-down div to fit the "garage interior" */}
+                <div style={{ transform: 'scale(0.4)', transformOrigin: 'top center', width: '250%' }}>
+                    {garage.component}
+                </div>
+            </div>
+
+            {/* THE DOOR (Rolling up) */}
+            <div style={{
+              position: 'absolute',
+              top: '52%',
+              left: '50.5%',
+              width: '68%',
+              height: '35%',
+              transform: `translateX(-50%) skewY(-1deg) translateY(${activeGarage === i ? '-100%' : '0%'})`,
+              transition: 'transform 1s cubic-bezier(0.7, 0, 0.3, 1)',
+              background: 'repeating-linear-gradient(0deg, #1a1d1d 0, #1a1d1d 4px, #0c0f0f 4px, #0c0f0f 8px)',
+              zIndex: 10,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              zIndex: 6,
-              pointerEvents: 'none'
+              borderBottom: '4px solid var(--color-primary)',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.8)'
             }}>
-              <h3 style={{ 
-                fontSize: '11vw', 
+               <h3 style={{ 
+                fontSize: '8vw', 
                 fontWeight: 950, 
                 color: 'white', 
-                margin: 0, 
-                lineHeight: 1,
-                letterSpacing: '-0.02em',
+                opacity: activeGarage === i ? 0 : 0.9,
+                transition: 'opacity 0.3s',
                 fontStyle: 'italic',
-                textTransform: 'uppercase',
-                textShadow: '0 10px 50px rgba(0,0,0,1)',
-                opacity: 0.95,
-                textAlign: 'center'
+                textShadow: '0 5px 15px rgba(0,0,0,1)'
               }}>
                 {garage.label}
               </h3>
