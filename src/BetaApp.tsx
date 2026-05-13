@@ -189,17 +189,6 @@ const Hero = () => {
         backgroundColor: '#0c0f0f' 
       }}
     >
-      {/* QUICK ACTION: BOOKING - TOP RIGHT */}
-      <div style={{ position: 'absolute', top: '100px', right: '40px', zIndex: 100 }} className="fade-in">
-        <button 
-          className="primary heartbeat" 
-          onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
-          style={{ padding: '15px 30px', fontWeight: 900, boxShadow: '0 0 30px rgba(0, 161, 156, 0.4)', fontSize: '0.9rem' }}
-        >
-          REZERVOVAŤ JAZDU
-        </button>
-      </div>
-
       {/* Background Image shifted heavily to the RIGHT */}
       <div 
         style={{ 
@@ -209,7 +198,7 @@ const Hero = () => {
           zIndex: 1,
           transform: `translate3d(${mousePos.x * 0.4}px, ${mousePos.y * 0.4}px, 0)`,
           transition: 'transform 0.1s ease-out',
-          background: 'url("/fotky/homepage.jpg") right -250px center / cover no-repeat', 
+          background: 'url("./fotky/homepage.jpg") right -250px center / cover no-repeat', 
           filter: 'brightness(0.75) contrast(1.15)',
         }}
       />
@@ -229,12 +218,13 @@ const Hero = () => {
       {/* Content Aligned within 40% of the screen width */}
       <div className="container" style={{ position: 'relative', zIndex: 10, width: '100%', display: 'flex', justifyContent: 'flex-start' }}>
         <div className="fade-in" style={{ width: '40%', minWidth: '450px', textAlign: 'left' }}>
-          <h1 style={{ fontSize: '3.5rem', fontWeight: 950, fontStyle: 'italic', lineHeight: 0.9, letterSpacing: '-0.04em', marginBottom: 'var(--space-md)' }}>
+          <div className="tech-label" style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>// AKO SA SEM DOSTAŤ</div>
+          <h1 style={{ fontSize: '3.5rem', fontWeight: 950, fontStyle: 'italic', lineHeight: 0.9, letterSpacing: '-0.04em', marginBottom: 'var(--space-lg)' }}>
             MOTOKÁRY <br/>
             <span style={{ color: 'var(--color-primary)', fontSize: '2.5rem', fontStyle: 'normal' }}>RIMAVSKÁ SOBOTA</span>
           </h1>
           
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)', marginBottom: 'var(--space-xl)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
             <button 
               className="primary" 
               onClick={() => window.open('https://www.google.com/maps/dir/?api=1&destination=Logan+Karting+RS', '_blank')}
@@ -242,15 +232,7 @@ const Hero = () => {
             >
               <MapPin size={24} /> SPUSTIŤ NAVIGÁCIU
             </button>
-            <div style={{ paddingLeft: '24px', borderLeft: '1px solid rgba(255,255,255,0.1)' }}>
-              <p style={{ fontSize: '0.9rem', opacity: 0.6, maxWidth: '350px', lineHeight: 1.5 }}>
-                Profesionálna 400m trať v areáli bývalého cukrovaru. Racing atmosféra a špičková technika Sodi SR4.
-              </p>
-            </div>
           </div>
-
-          {/* AVAILABILITY CALENDAR PREVIEW */}
-          <AvailabilityCalendar />
         </div>
       </div>
 
