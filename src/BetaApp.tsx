@@ -198,7 +198,7 @@ const Hero = () => {
           zIndex: 1,
           transform: `translate3d(${mousePos.x * 0.4}px, ${mousePos.y * 0.4}px, 0)`,
           transition: 'transform 0.1s ease-out',
-          background: 'url("./fotky/homepage.jpg") right -250px center / cover no-repeat', 
+          background: 'url("/fotky/homepage.jpg") right -250px center / cover no-repeat', 
           filter: 'brightness(0.75) contrast(1.15)',
         }}
       />
