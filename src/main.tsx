@@ -1,10 +1,17 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import BetaApp from './BetaApp'
+import PitLanePage from './PitLanePage'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BetaApp />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<BetaApp />} />
+        <Route path="/pitlane" element={<PitLanePage />} />
+      </Routes>
+    </BrowserRouter>
   </React.StrictMode>,
 )

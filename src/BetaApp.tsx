@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trophy, Clock, MapPin, Gauge, Calendar, ChevronRight, Activity, Zap, Flag, Camera } from 'lucide-react';
 
-const Navbar = () => (
+export const Navbar = () => (
   <nav style={{ borderBottom: '1px solid var(--color-accent-lines)', backgroundColor: 'rgba(17, 20, 20, 0.95)', backdropFilter: 'blur(10px)', position: 'sticky', top: 0, zIndex: 1000 }}>
     <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '80px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -32,7 +32,7 @@ const Navbar = () => (
   </nav>
 );
 
-const StartingGrid = () => (
+export const StartingGrid = () => (
   <div style={{ 
     position: 'absolute', 
     bottom: 0, 
@@ -129,7 +129,7 @@ const StartingGrid = () => (
   </div>
 );
 
-const AvailabilityCalendar = () => {
+export const AvailabilityCalendar = () => {
   const timeSlots = [
     { time: '13:00', status: 'AVAILABLE', color: 'var(--color-primary)' },
     { time: '14:00', status: 'OCCUPIED', color: '#ff3e3e', opacity: 0.3 },
@@ -166,7 +166,7 @@ const AvailabilityCalendar = () => {
   );
 };
 
-const Hero = () => {
+export const Hero = () => {
   const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -246,9 +246,10 @@ const Hero = () => {
   );
 };
 
-const PitWalk = () => {
+export const PitWalk = () => {
   const [activeGarage, setActiveGarage] = React.useState<number | null>(null);
-  const cleanImg = '/fotky/Garáž/pit_walk.png';
+  const panoramicImg = '/fotky/Garáž/pit_walk.png';
+  const emptyGarageImg = '/fotky/Garáž/prazdna garaz.png';
   
   const garages = [
     { id: 'track', label: 'TRAŤ', component: <TechHighlights /> },
@@ -256,10 +257,6 @@ const PitWalk = () => {
     { id: 'gallery', label: 'GALÉRIA', component: <Gallery /> },
     { id: 'leaderboard', label: 'REBRÍČEK', component: <Leaderboard /> },
   ];
-
-  const handleGarageClick = (index: number) => {
-    setActiveGarage(activeGarage === index ? null : index);
-  };
 
   return (
     <section style={{ 
@@ -271,58 +268,56 @@ const PitWalk = () => {
       padding: 0,
       height: '90vh'
     }}>
-      {/* SECTION HEADER OVERLAY - Fades out when garage is active */}
+      {/* HEADER OVERLAY */}
       <div style={{ 
         position: 'absolute', 
         top: '40px', 
         left: '5%', 
-        zIndex: 25, 
+        zIndex: 100, 
         pointerEvents: 'none',
-        textShadow: '0 0 20px rgba(0,0,0,0.8)',
         opacity: activeGarage !== null ? 0 : 1,
         transition: 'opacity 0.5s ease'
       }}>
         <h2 style={{ fontSize: '4rem', fontWeight: 950, fontStyle: 'italic', lineHeight: 1, color: 'white' }}>PIT LANE WALK</h2>
-        <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// CLICK_TO_ENTER_GARAGE</div>
+        <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// VYBERTE_BOX_PRE_VSTUP</div>
       </div>
 
-      {/* CLOSE BUTTON - Appears when zoomed in */}
+      {/* CLOSE BUTTON */}
       {activeGarage !== null && (
         <button 
           onClick={() => setActiveGarage(null)}
           style={{
             position: 'absolute',
-            top: '20px',
-            right: '20px',
-            zIndex: 100,
+            top: '30px',
+            right: '30px',
+            zIndex: 200,
             background: 'var(--color-primary)',
             color: 'black',
-            padding: '10px 20px',
+            padding: '12px 24px',
             fontWeight: 900,
             border: 'none',
             cursor: 'pointer',
-            boxShadow: '0 0 20px var(--color-primary-glow)'
+            boxShadow: '0 0 30px var(--color-primary-glow)'
           }}
         >
-          CLOSE_X
+          ODÍSŤ_Z_BOXU [X]
         </button>
       )}
 
-      {/* SEAMLESS PANORAMIC SCROLL AREA */}
+      {/* PANORAMIC / ZOOMABLE AREA */}
       <div style={{ 
         display: 'flex', 
         overflowX: activeGarage !== null ? 'hidden' : 'auto', 
         scrollbarWidth: 'none',
         msOverflowStyle: 'none',
         WebkitOverflowScrolling: 'touch',
-        gap: 0,
-        padding: 0,
-        height: '100%'
+        height: '100%',
+        backgroundColor: '#050707'
       }}>
         {garages.map((garage, i) => (
           <div 
             key={i} 
-            onClick={() => handleGarageClick(i)}
+            onClick={() => activeGarage === null && setActiveGarage(i)}
             style={{ 
               minWidth: '100vw', 
               height: '100%', 
@@ -330,85 +325,100 @@ const PitWalk = () => {
               position: 'relative',
               overflow: 'hidden',
               cursor: activeGarage === null ? 'pointer' : 'default',
-              transition: 'transform 0.8s cubic-bezier(0.7, 0, 0.3, 1)',
-              transform: activeGarage === i ? 'scale(1.8) translateY(10%)' : 'scale(1)',
+              transition: 'transform 1s cubic-bezier(0.7, 0, 0.3, 1)',
+              transform: activeGarage === i 
+                ? 'scale(2.3) translateY(12%)' 
+                : activeGarage !== null ? 'scale(0.8) opacity(0.2)' : 'scale(1)',
               zIndex: activeGarage === i ? 50 : 1
             }}
           >
-            {/* BASE CLEAN IMAGE */}
+            {/* BACKGROUND IMAGE - Dynamic swap */}
             <img 
-              src={cleanImg} 
+              src={activeGarage === i ? emptyGarageImg : panoramicImg} 
               alt={garage.id} 
               style={{ 
                 width: '100%', 
                 height: '100%', 
-                objectFit: 'cover', 
-                display: 'block'
+                objectFit: 'cover',
+                transition: 'opacity 0.5s ease'
               }} 
             />
 
-            {/* GARAGE CONTENT (Inside the dark space) */}
+            {/* LIVE CONTENT INSIDE THE OPENING - Precision framing */}
             <div style={{
               position: 'absolute',
-              top: '52%',
-              left: '50.5%',
-              width: '68%',
-              height: '35%',
-              transform: 'translateX(-50%) skewY(-1deg)',
+              top: '52%',          
+              left: '50%',       
+              width: '56%',        // Adjusted to show pillars
+              height: '35%',       
+              transform: 'translateX(-50%)',
               background: '#050707',
               zIndex: 5,
-              overflow: 'auto',
+              overflowY: 'auto',
               display: activeGarage === i ? 'block' : 'none',
               padding: '20px',
-              border: '1px solid rgba(0, 161, 156, 0.3)'
+              boxShadow: 'inset 0 0 40px rgba(0,0,0,1)',
             }}>
-                {/* We wrap the component in a scaled-down div to fit the "garage interior" */}
-                <div style={{ transform: 'scale(0.4)', transformOrigin: 'top center', width: '250%' }}>
-                    {garage.component}
-                </div>
+              <div style={{ transform: 'scale(0.35)', transformOrigin: 'top center', width: '285%' }}>
+                {garage.component}
+              </div>
             </div>
 
-            {/* THE DOOR (Rolling up) */}
-            <div style={{
-              position: 'absolute',
-              top: '52%',
-              left: '50.5%',
-              width: '68%',
-              height: '35%',
-              transform: `translateX(-50%) skewY(-1deg) translateY(${activeGarage === i ? '-100%' : '0%'})`,
-              transition: 'transform 1s cubic-bezier(0.7, 0, 0.3, 1)',
-              background: 'repeating-linear-gradient(0deg, #1a1d1d 0, #1a1d1d 4px, #0c0f0f 4px, #0c0f0f 8px)',
-              zIndex: 10,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderBottom: '4px solid var(--color-primary)',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.8)'
-            }}>
-               <h3 style={{ 
-                fontSize: '8vw', 
-                fontWeight: 950, 
-                color: 'white', 
-                opacity: activeGarage === i ? 0 : 0.9,
-                transition: 'opacity 0.3s',
-                fontStyle: 'italic',
-                textShadow: '0 5px 15px rgba(0,0,0,1)'
+            {/* INITIAL DOOR WITH TEXT - Perfectly centered on the slats */}
+            {activeGarage === null && (
+              <div style={{
+                position: 'absolute',
+                top: '51.5%',        
+                left: '55%',
+                width: '67.5%',
+                height: '15%',
+                transform: 'translate(-50%, -50%)',
+                zIndex: 10,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                pointerEvents: 'none'
               }}>
-                {garage.label}
-              </h3>
-            </div>
+                <h3 style={{ 
+                  fontSize: '5.5vw', 
+                  fontWeight: 950, 
+                  color: 'white', 
+                  fontStyle: 'italic',
+                  textTransform: 'uppercase',
+                  letterSpacing: '-0.02em',
+                  textShadow: '0 10px 30px rgba(0,0,0,1)',
+                  margin: 0
+                }}>
+                  {garage.label}
+                </h3>
+              </div>
+            )}
+
+            {/* PANORAMIC SHADING */}
+            {activeGarage === null && (
+               <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(to right, #050707 0%, transparent 20%, transparent 80%, #050707 100%)',
+                pointerEvents: 'none',
+                zIndex: 20
+              }}></div>
+            )}
           </div>
         ))}
       </div>
 
       <style>{`
         div::-webkit-scrollbar {
-          display: none;
+          width: 4px;
+        }
+        div::-webkit-scrollbar-thumb {
+          background: var(--color-primary);
         }
       `}</style>
     </section>
   );
-};const Curb = ({ side = 'both' }) => (
+};export const Curb = ({ side = 'both' }) => (
   <div className="track-divider">
     <div className="edge-line"></div>
     {(side === 'left' || side === 'both') && <div className="corner-curb corner-curb-left"></div>}
@@ -416,7 +426,7 @@ const PitWalk = () => {
   </div>
 );
 
-const NavigationSection = () => (
+export const NavigationSection = () => (
   <section id="location" style={{ padding: 'var(--space-xl) 0', backgroundColor: 'var(--color-surface)', position: 'relative', borderTop: '1px solid var(--color-accent-lines)' }}>
     <div className="container">
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-xl)', alignItems: 'center' }}>
@@ -511,7 +521,7 @@ const NavigationSection = () => (
   </section>
 );
 
-const TechHighlights = () => (
+export const TechHighlights = () => (
     <section id="track" style={{ padding: 'var(--space-xl) 0', position: 'relative' }}>
         <div className="container">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-lg)' }}>
@@ -544,7 +554,7 @@ const TechHighlights = () => (
     </section>
 )
 
-const Gallery = () => (
+export const Gallery = () => (
     <section id="gallery" style={{ padding: 'var(--space-xl) 0', backgroundColor: 'var(--color-surface-elevated)' }}>
         <div className="container">
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-lg)' }}>
@@ -569,7 +579,7 @@ const Gallery = () => (
     </section>
 );
 
-const Leaderboard = () => (
+export const Leaderboard = () => (
   <section id="leaderboard" style={{ padding: 'var(--space-xl) 0', backgroundColor: '#0c0f0f', position: 'relative' }}>
     <div className="container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 'var(--space-lg)' }}>
@@ -617,7 +627,7 @@ const Leaderboard = () => (
   </section>
 );
 
-const Pricing = () => (
+export const Pricing = () => (
   <section id="pricing" style={{ padding: 'var(--space-xl) 0', borderTop: '1px solid var(--color-accent-lines)', backgroundColor: 'var(--color-surface)' }}>
     <div className="container">
       <div style={{ textAlign: 'center', marginBottom: 'var(--space-xl)' }}>
@@ -655,7 +665,7 @@ const Pricing = () => (
   </section>
 );
 
-const Booking = () => (
+export const Booking = () => (
   <section id="booking" style={{ padding: 'var(--space-xl) 0', position: 'relative' }} className="checkered-pattern">
     <div className="container">
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: 'var(--space-xl)', alignItems: 'center' }}>
@@ -722,7 +732,7 @@ const Booking = () => (
   </section>
 );
 
-const Footer = () => (
+export const Footer = () => (
   <footer style={{ padding: 'var(--space-xl) 0', borderTop: '1px solid var(--color-accent-lines)', backgroundColor: '#050707' }}>
     <div className="container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-lg)' }}>
