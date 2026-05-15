@@ -9,7 +9,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<BetaApp />} />
+        <Route path="/" element={<PitLanePage />} />
         <Route path="/pitlane" element={<PitLanePage />} />
       </Routes>
     </BrowserRouter>
