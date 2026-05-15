@@ -1,23 +1,29 @@
 import React from 'react';
 import { Trophy, Clock, MapPin, Gauge, Calendar, ChevronRight, Activity, Zap, Flag, Camera } from 'lucide-react';
 
-export const Navbar = () => (
+export const Navbar = ({ onItemClick }: { onItemClick?: (index: number, id: string) => void }) => (
   <nav style={{ borderBottom: '1px solid var(--color-accent-lines)', backgroundColor: 'rgba(17, 20, 20, 0.95)', backdropFilter: 'blur(10px)', position: 'sticky', top: 0, zIndex: 1000 }}>
     <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '80px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }} onClick={() => window.location.href = '/'}>
         <div style={{ width: '40px', height: '24px', background: 'repeating-linear-gradient(45deg, #00A19C 0, #00A19C 5px, transparent 5px, transparent 10px)' }}></div>
         <div style={{ fontWeight: 800, fontSize: '1.4rem', color: 'var(--color-primary)', letterSpacing: '-0.05em' }}>LOGAN KARTING <span style={{ color: 'var(--color-on-surface)' }}>RS</span></div>
       </div>
       
       <div className="paddock-menu">
         {[
-          { num: '01', label: 'TRAŤ', href: '#track' },
-          { num: '02', label: 'GALÉRIA', href: '#gallery' },
-          { num: '03', label: 'REBRÍČEK', href: '#leaderboard' },
-          { num: '04', label: 'CENNÍK', href: '#pricing' },
-          { num: '05', label: 'REZERVÁCIA', href: '#booking' },
+          { num: '01', label: 'TRAŤ', href: 'track' },
+          { num: '02', label: 'GALÉRIA', href: 'gallery' },
+          { num: '03', label: 'REBRÍČEK', href: 'leaderboard' },
+          { num: '04', label: 'CENNÍK', href: 'pricing' },
+          { num: '05', label: 'REZERVÁCIA', href: 'booking' },
         ].map((item, i) => (
-          <div key={i} className="garage-box" onClick={() => window.location.href = item.href}>
+          <div key={i} className="garage-box" onClick={() => {
+            if (onItemClick) {
+              onItemClick(i, item.href);
+            } else {
+              document.getElementById(item.href)?.scrollIntoView({ behavior: 'smooth' });
+            }
+          }}>
             <div className="garage-door">
               <span className="box-number">{item.num}</span>
               <span className="tech-label" style={{ fontSize: '0.6rem', color: 'var(--color-on-surface)' }}>PIT_BOX</span>
@@ -38,7 +44,7 @@ export const StartingGrid = () => (
     bottom: 0, 
     left: 0, 
     right: 0, 
-    height: '160px', 
+    height: '140px', 
     background: '#1a1d1d', 
     zIndex: 15, 
     display: 'flex',
@@ -49,7 +55,7 @@ export const StartingGrid = () => (
   }}>
     {/* TOP CURB */}
     <div style={{ 
-      height: '12px', 
+      height: '10px', 
       width: '100%', 
       background: 'repeating-linear-gradient(90deg, #ff3e3e 0, #ff3e3e 40px, #fff 40px, #fff 80px)',
       boxShadow: '0 2px 5px rgba(0,0,0,0.3)'
@@ -121,7 +127,7 @@ export const StartingGrid = () => (
 
     {/* BOTTOM CURB */}
     <div style={{ 
-      height: '12px', 
+      height: '10px', 
       width: '100%', 
       background: 'repeating-linear-gradient(90deg, #ff3e3e 0, #ff3e3e 40px, #fff 40px, #fff 80px)',
       boxShadow: '0 -2px 5px rgba(0,0,0,0.3)'
@@ -181,9 +187,10 @@ export const Hero = () => {
     <section 
       onMouseMove={handleMouseMove}
       style={{ 
-        minHeight: '100vh', 
+        height: 'calc(100vh - 80px)', 
         display: 'flex', 
-        alignItems: 'center', 
+        alignItems: 'flex-start', 
+        paddingTop: '20px',
         position: 'relative', 
         overflow: 'hidden', 
         backgroundColor: '#0c0f0f' 
@@ -217,20 +224,34 @@ export const Hero = () => {
 
       {/* Content Aligned within 40% of the screen width */}
       <div className="container" style={{ position: 'relative', zIndex: 10, width: '100%', display: 'flex', justifyContent: 'flex-start' }}>
-        <div className="fade-in" style={{ width: '40%', minWidth: '450px', textAlign: 'left' }}>
-          <div className="tech-label" style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>// AKO SA SEM DOSTAŤ</div>
-          <h1 style={{ fontSize: '3.5rem', fontWeight: 950, fontStyle: 'italic', lineHeight: 0.9, letterSpacing: '-0.04em', marginBottom: 'var(--space-lg)' }}>
-            MOTOKÁRY <br/>
-            <span style={{ color: 'var(--color-primary)', fontSize: '2.5rem', fontStyle: 'normal' }}>RIMAVSKÁ SOBOTA</span>
-          </h1>
+        <div className="fade-in" style={{ width: '50%', minWidth: '450px', textAlign: 'left' }}>
+          <div style={{ marginBottom: '80px' }}>
+            <h1 style={{ fontSize: '2.8rem', fontWeight: 950, fontStyle: 'italic', lineHeight: 0.9, letterSpacing: '-0.04em', margin: 0 }}>
+              MOTOKÁRY <br/>
+              <span style={{ color: 'var(--color-primary)', fontSize: '2rem', fontStyle: 'normal' }}>RIMAVSKÁ SOBOTA</span>
+            </h1>
+          </div>
+
+          <h2 style={{ fontSize: '2.8rem', fontWeight: 950, fontStyle: 'italic', lineHeight: 0.9, letterSpacing: '-0.04em', marginBottom: 'var(--space-md)', opacity: 0.8 }}>
+            AKO SA <br/>
+            <span style={{ color: 'var(--color-primary)' }}>SEM DOSTAŤ</span>
+          </h2>
           
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)', marginBottom: 'var(--space-lg)' }}>
+            <div style={{ display: 'flex', gap: 'var(--space-md)' }}>
+                <div style={{ width: '4px', background: 'var(--color-primary)' }}></div>
+                <div>
+                    <div className="tech-label" style={{ opacity: 0.6, fontSize: '0.6rem' }}>LOKALITA</div>
+                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'white' }}>Cukrovarská ulica 4, Rimavská Sobota</div>
+                </div>
+            </div>
+
             <button 
               className="primary" 
               onClick={() => window.open('https://www.google.com/maps/dir/?api=1&destination=Logan+Karting+RS', '_blank')}
-              style={{ padding: '20px 30px', fontSize: '1.1rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '12px', width: 'fit-content' }}
+              style={{ padding: '16px 24px', fontSize: '1rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '12px', width: 'fit-content' }}
             >
-              <MapPin size={24} /> SPUSTIŤ NAVIGÁCIU
+              <MapPin size={20} /> SPUSTIŤ NAVIGÁCIU
             </button>
           </div>
         </div>
@@ -246,20 +267,84 @@ export const Hero = () => {
   );
 };
 
-export const PitWalk = () => {
-  const [activeGarage, setActiveGarage] = React.useState<number | null>(null);
+export const PitWalk = ({ activeGarage: externalActive, onActiveChange }: { activeGarage?: number | null, onActiveChange?: (index: number | null) => void }) => {
+  const [internalActive, setInternalActive] = React.useState<number | null>(null);
+  const activeGarage = externalActive !== undefined ? externalActive : internalActive;
+  const setActiveGarage = onActiveChange || setInternalActive;
+
+  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+  const garageRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+
+  const scrollToGarage = (index: number) => {
+    if (garageRefs.current[index]) {
+      garageRefs.current[index]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+        inline: 'center'
+      });
+    }
+  };
+
+  const handleGarageClick = (index: number) => {
+    setActiveGarage(index);
+    setTimeout(() => scrollToGarage(index), 50);
+  };
+
+  // Sync scroll when activeGarage changes externally
+  React.useEffect(() => {
+    if (activeGarage !== null) {
+      scrollToGarage(activeGarage);
+    }
+  }, [activeGarage]);
+
   const panoramicImg = '/fotky/Garáž/pit_walk.png';
   const emptyGarageImg = '/fotky/Garáž/prazdna garaz.png';
   
   const garages = [
-    { id: 'track', label: 'TRAŤ', component: <TechHighlights /> },
-    { id: 'pricing', label: 'CENNÍK', component: <Pricing /> },
-    { id: 'gallery', label: 'GALÉRIA', component: <Gallery /> },
-    { id: 'leaderboard', label: 'REBRÍČEK', component: <Leaderboard /> },
+    { 
+      id: 'track', 
+      label: 'TRAŤ',
+      component: <TechHighlights minimal />,
+      customBg: '/fotky/Garáž/garáž sekcia.png',
+      customPadding: '260px',
+      customScale: '0.68'
+    },
+    { 
+      id: 'pricing', 
+      label: 'CENNÍK',
+      component: <Pricing minimal />,
+      customBg: '/fotky/Garáž/garáž sekcia.png',
+      customPadding: '260px',
+      customScale: '0.68'
+    },
+    { 
+      id: 'gallery', 
+      label: 'GALÉRIA',
+      component: <Gallery minimal />,
+      customBg: '/fotky/Garáž/garáž sekcia.png',
+      customPadding: '260px',
+      customScale: '0.68'
+    },
+    { 
+      id: 'leaderboard', 
+      label: 'REBRÍČEK',
+      component: <Leaderboard minimal />,
+      customBg: '/fotky/Garáž/garáž sekcia.png',
+      customPadding: '260px',
+      customScale: '0.68'
+    },
+    { 
+      id: 'booking', 
+      label: 'REZERVÁCIA',
+      component: <Booking minimal />,
+      customBg: '/fotky/Garáž/garáž sekcia.png',
+      customPadding: '260px',
+      customScale: '0.68'
+    },
   ];
 
   return (
-    <section style={{ 
+    <section id="pit-walk" style={{ 
       backgroundColor: '#050707', 
       overflow: 'hidden',
       borderTop: '2px solid var(--color-accent-lines)',
@@ -282,42 +367,73 @@ export const PitWalk = () => {
         <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// VYBERTE_BOX_PRE_VSTUP</div>
       </div>
 
-      {/* CLOSE BUTTON */}
+      {/* CLOSE BUTTONS (LEFT & RIGHT) */}
       {activeGarage !== null && (
-        <button 
-          onClick={() => setActiveGarage(null)}
-          style={{
-            position: 'absolute',
-            top: '30px',
-            right: '30px',
-            zIndex: 200,
-            background: 'var(--color-primary)',
-            color: 'black',
-            padding: '12px 24px',
-            fontWeight: 900,
-            border: 'none',
-            cursor: 'pointer',
-            boxShadow: '0 0 30px var(--color-primary-glow)'
-          }}
-        >
-          ODÍSŤ_Z_BOXU [X]
-        </button>
+        <>
+          <button 
+            onClick={() => setActiveGarage(null)}
+            style={{
+              position: 'absolute',
+              top: '40px',
+              left: '30px',
+              zIndex: 200,
+              background: 'var(--color-primary)',
+              color: 'black',
+              padding: '12px 24px',
+              fontWeight: 950,
+              fontSize: '0.8rem',
+              border: 'none',
+              cursor: 'pointer',
+              boxShadow: '0 0 30px var(--color-primary-glow)',
+              fontFamily: 'var(--font-tech)',
+              letterSpacing: '0.05em'
+            }}
+          >
+            [X] ODÍSŤ_Z_BOXU
+          </button>
+          <button 
+            onClick={() => setActiveGarage(null)}
+            style={{
+              position: 'absolute',
+              top: '40px',
+              right: '30px',
+              zIndex: 200,
+              background: 'var(--color-primary)',
+              color: 'black',
+              padding: '12px 24px',
+              fontWeight: 950,
+              fontSize: '0.8rem',
+              border: 'none',
+              cursor: 'pointer',
+              boxShadow: '0 0 30px var(--color-primary-glow)',
+              fontFamily: 'var(--font-tech)',
+              letterSpacing: '0.05em'
+            }}
+          >
+            ODÍSŤ_Z_BOXU [X]
+          </button>
+        </>
       )}
 
       {/* PANORAMIC / ZOOMABLE AREA */}
-      <div style={{ 
-        display: 'flex', 
-        overflowX: activeGarage !== null ? 'hidden' : 'auto', 
-        scrollbarWidth: 'none',
-        msOverflowStyle: 'none',
-        WebkitOverflowScrolling: 'touch',
-        height: '100%',
-        backgroundColor: '#050707'
-      }}>
+      <div 
+        ref={scrollContainerRef}
+        style={{ 
+          display: 'flex', 
+          overflowX: activeGarage !== null ? 'hidden' : 'auto', 
+          overflowY: 'hidden',
+          scrollbarWidth: 'none',
+          msOverflowStyle: 'none',
+          WebkitOverflowScrolling: 'touch',
+          height: '100%',
+          backgroundColor: '#050707'
+        }}
+      >
         {garages.map((garage, i) => (
           <div 
             key={i} 
-            onClick={() => activeGarage === null && setActiveGarage(i)}
+            ref={el => garageRefs.current[i] = el}
+            onClick={() => handleGarageClick(i)}
             style={{ 
               minWidth: '100vw', 
               height: '100%', 
@@ -325,70 +441,75 @@ export const PitWalk = () => {
               position: 'relative',
               overflow: 'hidden',
               cursor: activeGarage === null ? 'pointer' : 'default',
-              transition: 'transform 1s cubic-bezier(0.7, 0, 0.3, 1)',
+              transition: 'transform 1.0s cubic-bezier(0.4, 0, 0.2, 1)',
+              transformOrigin: '55% 51.5%',
               transform: activeGarage === i 
-                ? 'scale(2.3) translateY(12%)' 
-                : activeGarage !== null ? 'scale(0.8) opacity(0.2)' : 'scale(1)',
+                ? 'scale(1)' // Full size
+                : activeGarage !== null ? 'scale(0.8) opacity(0)' : 'scale(1)',
               zIndex: activeGarage === i ? 50 : 1
             }}
           >
             {/* BACKGROUND IMAGE - Dynamic swap */}
             <img 
-              src={activeGarage === i ? emptyGarageImg : panoramicImg} 
+              src={activeGarage === i ? (garage.customBg || emptyGarageImg) : panoramicImg} 
               alt={garage.id} 
               style={{ 
                 width: '100%', 
                 height: '100%', 
                 objectFit: 'cover',
-                transition: 'opacity 0.5s ease'
+                transition: activeGarage === i ? 'none' : 'opacity 0.3s ease-out'
               }} 
             />
 
-            {/* LIVE CONTENT INSIDE THE OPENING - Precision framing */}
-            <div style={{
-              position: 'absolute',
-              top: '52%',          
-              left: '50%',       
-              width: '56%',        // Adjusted to show pillars
-              height: '35%',       
-              transform: 'translateX(-50%)',
-              background: '#050707',
-              zIndex: 5,
-              overflowY: 'auto',
-              display: activeGarage === i ? 'block' : 'none',
-              padding: '20px',
-              boxShadow: 'inset 0 0 40px rgba(0,0,0,1)',
-            }}>
-              <div style={{ transform: 'scale(0.35)', transformOrigin: 'top center', width: '285%' }}>
-                {garage.component}
+            {/* LIVE CONTENT INSIDE THE OPENING - Stable, non-moving layer */}
+            {garage.component && activeGarage === i && (
+              <div style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                zIndex: 60,
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+                overflow: 'hidden', // Disabled internal scrolling for stability
+                backgroundColor: 'transparent'
+              }}>
+                <div style={{ 
+                  width: '100%',
+                  maxWidth: '1200px',
+                  transform: `scale(${garage.customScale || 1})`, 
+                  transformOrigin: 'top center', 
+                  margin: '0 auto',
+                  paddingTop: garage.customPadding || '380px', 
+                  backgroundColor: 'transparent',
+                  pointerEvents: 'all'
+                }}>
+                  {garage.component}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* INITIAL DOOR WITH TEXT - Perfectly centered on the slats */}
             {activeGarage === null && (
-              <div style={{
-                position: 'absolute',
-                top: '51.5%',        
-                left: '55%',
-                width: '67.5%',
-                height: '15%',
-                transform: 'translate(-50%, -50%)',
-                zIndex: 10,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                pointerEvents: 'none'
-              }}>
-                <h3 style={{ 
-                  fontSize: '5.5vw', 
-                  fontWeight: 950, 
-                  color: 'white', 
-                  fontStyle: 'italic',
-                  textTransform: 'uppercase',
-                  letterSpacing: '-0.02em',
-                  textShadow: '0 10px 30px rgba(0,0,0,1)',
-                  margin: 0
-                }}>
+              <div 
+                className="garage-label-container"
+                style={{
+                  position: 'absolute',
+                  top: '51.5%',        
+                  left: '55%',
+                  width: '67.5%',
+                  height: '15%',
+                  transform: 'translate(-50%, -50%)',
+                  zIndex: 10,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  pointerEvents: 'none'
+                }}
+              >
+                <h3 className="garage-label-text">
                   {garage.label}
                 </h3>
               </div>
@@ -409,6 +530,27 @@ export const PitWalk = () => {
       </div>
 
       <style>{`
+        .garage-label-text {
+          font-size: 5.5vw;
+          font-weight: 950;
+          color: white;
+          font-style: italic;
+          text-transform: uppercase;
+          letter-spacing: -0.02em;
+          text-shadow: 0 10px 30px rgba(0,0,0,1);
+          margin: 0;
+          transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+          .garage-label-container {
+            left: 50% !important;
+          }
+          .garage-label-text {
+            font-size: 12vw;
+          }
+        }
+
         div::-webkit-scrollbar {
           width: 4px;
         }
@@ -426,127 +568,32 @@ export const PitWalk = () => {
   </div>
 );
 
-export const NavigationSection = () => (
-  <section id="location" style={{ padding: 'var(--space-xl) 0', backgroundColor: 'var(--color-surface)', position: 'relative', borderTop: '1px solid var(--color-accent-lines)' }}>
-    <div className="container">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-xl)', alignItems: 'center' }}>
-        <div className="fade-in">
-          <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// ROUTE_PLANNER</div>
-          <h2 style={{ fontSize: '3rem', fontWeight: 900, marginBottom: 'var(--space-md)', fontStyle: 'italic' }}>AKO SA K NÁM DOSTAŤ</h2>
-          <p style={{ opacity: 0.8, marginBottom: 'var(--space-lg)', fontSize: '1.1rem' }}>
-            Nachádzame sa v areáli bývalého cukrovaru v Rimavskej Sobote. Sledujte navigačné tabule "KARTING" hneď po vstupe do areálu.
-          </p>
-          <div style={{ display: 'grid', gap: 'var(--space-md)' }}>
-            <div style={{ display: 'flex', gap: 'var(--space-md)' }}>
-                <div style={{ width: '4px', background: 'var(--color-primary)' }}></div>
-                <div>
-                    <div className="tech-label">LOKALITA</div>
-                    <div style={{ fontWeight: 600 }}>Cukrovarská ulica 4, Rimavská Sobota</div>
-                </div>
-            </div>
-            <button 
-              className="primary" 
-              onClick={() => window.open('https://www.google.com/maps/dir/?api=1&destination=Logan+Karting+RS', '_blank')}
-              style={{ 
-                marginTop: 'var(--space-md)', 
-                padding: '24px', 
-                fontSize: '1.2rem', 
-                fontWeight: 900,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '12px'
-              }}
-            >
-              <MapPin size={24} /> SPUSTIŤ NAVIGÁCIU
-            </button>
-          </div>
-        </div>
-        
-        <div className="tech-border" style={{ height: '450px', overflow: 'hidden', position: 'relative', background: '#000' }}>
-          {/* Refined Map Filter for better legibility */}
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2629.467471929311!2d20.0215!3d48.3845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473f6ff269a8448b%3A0xc3b4637e1966a345!2sLogan%20Karting%20RS!5e0!3m2!1ssk!2ssk!4v1715520000000!5m2!1ssk!2ssk" 
-            width="100%" 
-            height="100%" 
-            style={{ 
-                border: 0, 
-                filter: 'grayscale(0.8) invert(0.9) contrast(1.2) brightness(0.9)',
-                opacity: 0.8
-            }} 
-            allowFullScreen={true} 
-            loading="lazy" 
-          ></iframe>
-          
-          {/* Tactical Overlays */}
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', border: '20px solid transparent', borderImage: 'radial-gradient(circle, transparent 70%, rgba(0, 161, 156, 0.1) 100%) 1' }}></div>
-          
-          <div style={{ position: 'absolute', top: '20px', left: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <div style={{ background: 'var(--color-primary)', color: 'black', padding: '4px 12px', fontSize: '0.7rem', fontWeight: 900, fontFamily: 'var(--font-tech)' }}>
-                TARGET_LOCKED: ARENA_RS
-            </div>
-            <div style={{ background: 'rgba(0,0,0,0.8)', color: 'var(--color-primary)', padding: '4px 12px', fontSize: '0.6rem', fontFamily: 'var(--font-tech)', border: '1px solid var(--color-primary)' }}>
-                48.3845° N, 20.0215° E
-            </div>
-          </div>
-
-          <button 
-            onClick={() => window.open('https://maps.app.goo.gl/3fX8Gg7N7X7Z7Z7Z7', '_blank')}
-            style={{ 
-                position: 'absolute', 
-                bottom: '20px', 
-                right: '20px', 
-                background: 'rgba(0, 161, 156, 0.9)', 
-                color: 'black', 
-                border: 'none', 
-                padding: '12px 20px', 
-                fontFamily: 'var(--font-tech)', 
-                fontSize: '0.7rem', 
-                fontWeight: 900,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 0 20px rgba(0, 161, 156, 0.4)'
-            }}
-          >
-            <Activity size={14} /> FULL_SCREEN_VIEW
-          </button>
-
-          {/* Scanning line animation overlay */}
-          <div className="scanline" style={{ opacity: 0.1 }}></div>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-export const TechHighlights = () => (
-    <section id="track" style={{ padding: 'var(--space-xl) 0', position: 'relative' }}>
+export const TechHighlights = ({ minimal = false }: { minimal?: boolean }) => (
+    <section id="track" style={{ padding: minimal ? '0' : 'var(--space-xl) 0', position: 'relative' }}>
         <div className="container">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-lg)' }}>
                 <div className="tech-border" style={{ position: 'relative', overflow: 'hidden' }}>
-                    <div style={{ height: '240px', background: 'url("/fotky/690700221_2048147846050756_2283854369280660034_n.jpg") center/cover' }}></div>
-                    <div style={{ padding: 'var(--space-md)', backgroundColor: 'var(--color-surface-elevated)' }}>
+                    <div style={{ height: minimal ? '180px' : '240px', background: 'url("/fotky/690700221_2048147846050756_2283854369280660034_n.jpg") center/cover' }}></div>
+                    <div style={{ padding: 'var(--space-md)', backgroundColor: minimal ? 'rgba(30, 34, 34, 0.8)' : 'var(--color-surface-elevated)' }}>
                         <div className="tech-label" style={{ color: 'var(--color-primary)', marginBottom: '4px' }}>// CIRCUIT_LAYOUT</div>
-                        <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>400M ADRENALÍNU</h3>
-                        <p style={{ fontSize: '0.9rem', opacity: 0.6 }}>Nedávno rozšírená technická trať v areáli bývalého cukrovaru s technickými vracákmi a rýchlou cieľovou rovinkou.</p>
+                        <h3 style={{ fontSize: minimal ? '1.2rem' : '1.5rem', marginBottom: '8px' }}>400M ADRENALÍNU</h3>
+                        <p style={{ fontSize: minimal ? '0.75rem' : '0.9rem', opacity: 0.6 }}>Nedávno rozšírená technická trať v areáli bývalého cukrovaru s technickými vracákmi a rýchlou cieľovou rovinkou.</p>
                     </div>
                 </div>
                 <div className="tech-border" style={{ position: 'relative', overflow: 'hidden' }}>
-                    <div style={{ height: '240px', background: 'url("/fotky/690616173_2048149596050581_4193219449439418585_n.jpg") center/cover' }}></div>
-                    <div style={{ padding: 'var(--space-md)', backgroundColor: 'var(--color-surface-elevated)' }}>
+                    <div style={{ height: minimal ? '180px' : '240px', background: 'url("/fotky/690616173_2048149596050581_4193219449439418585_n.jpg") center/cover' }}></div>
+                    <div style={{ padding: 'var(--space-md)', backgroundColor: minimal ? 'rgba(30, 34, 34, 0.8)' : 'var(--color-surface-elevated)' }}>
                         <div className="tech-label" style={{ color: 'var(--color-primary)', marginBottom: '4px' }}>// POWER_PLANT</div>
-                        <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>SODI SR4 2020</h3>
-                        <p style={{ fontSize: '0.9rem', opacity: 0.6 }}>Profesionálne motokáry s motormi Honda GX 270cc, ladené pre maximálu akceleráciu v halových podmienkach.</p>
+                        <h3 style={{ fontSize: minimal ? '1.2rem' : '1.5rem', marginBottom: '8px' }}>SODI SR4 2020</h3>
+                        <p style={{ fontSize: minimal ? '0.75rem' : '0.9rem', opacity: 0.6 }}>Profesionálne motokáry s motormi Honda GX 270cc, ladené pre maximálu akceleráciu v halových podmienkach.</p>
                     </div>
                 </div>
                 <div className="tech-border" style={{ position: 'relative', overflow: 'hidden' }}>
-                    <div style={{ height: '240px', background: 'url("/fotky/666856361_2026522824879925_6956829531879975360_n.jpg") center/cover' }}></div>
-                    <div style={{ padding: 'var(--space-md)', backgroundColor: 'var(--color-surface-elevated)' }}>
+                    <div style={{ height: minimal ? '180px' : '240px', background: 'url("/fotky/666856361_2026522824879925_6956829531879975360_n.jpg") center/cover' }}></div>
+                    <div style={{ padding: 'var(--space-md)', backgroundColor: minimal ? 'rgba(30, 34, 34, 0.8)' : 'var(--color-surface-elevated)' }}>
                         <div className="tech-label" style={{ color: 'var(--color-primary)', marginBottom: '4px' }}>// SWS_SERIES</div>
-                        <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>SODI WORLD SERIES</h3>
-                        <p style={{ fontSize: '0.9rem', opacity: 0.6 }}>Sme oficiálnou traťou SWS. Organizujeme pravidelné preteky pre amatérov aj profesionálov v kategórii Sprint.</p>
+                        <h3 style={{ fontSize: minimal ? '1.2rem' : '1.5rem', marginBottom: '8px' }}>SODI WORLD SERIES</h3>
+                        <p style={{ fontSize: minimal ? '0.75rem' : '0.9rem', opacity: 0.6 }}>Sme oficiálnou traťou SWS. Organizujeme pravidelné preteky pre amatérov aj profesionálov v kategórii Sprint.</p>
                     </div>
                 </div>
             </div>
@@ -554,23 +601,24 @@ export const TechHighlights = () => (
     </section>
 )
 
-export const Gallery = () => (
-    <section id="gallery" style={{ padding: 'var(--space-xl) 0', backgroundColor: 'var(--color-surface-elevated)' }}>
+export const Gallery = ({ minimal = false }: { minimal?: boolean }) => (
+    <section id="gallery" style={{ padding: minimal ? '0' : 'var(--space-xl) 0', backgroundColor: minimal ? 'transparent' : 'var(--color-surface-elevated)' }}>
         <div className="container">
-            <div style={{ textAlign: 'center', marginBottom: 'var(--space-lg)' }}>
-                <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// VISUAL_DATA_DUMP</div>
-                <h2 style={{ fontSize: '3rem', fontWeight: 900, fontStyle: 'italic' }}>GALÉRIA AREÁLY</h2>
+            <div style={{ textAlign: 'center', marginBottom: minimal ? 'var(--space-md)' : 'var(--space-lg)' }}>
+                <h2 style={{ fontSize: minimal ? '3.5rem' : '3rem', fontWeight: 950, fontStyle: 'italic', color: 'white' }}>GALÉRIA AREÁLU</h2>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 'var(--space-sm)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: minimal ? 'repeat(4, 1fr)' : 'repeat(auto-fit, minmax(250px, 1fr))', gap: 'var(--space-sm)' }}>
                 {[
                     '/fotky/657416512_2014587639406777_3151740438780371107_n.jpg',
                     '/fotky/663197407_2026523704879837_6771004457564671775_n.jpg',
+                    '/fotky/613648024_1956862648512610_1263677292939724469_n.jpg',
+                    '/fotky/615178841_1956862795179262_1281106753200510464_n.jpg',
                     '/fotky/669473839_2026523858213155_1627990538648417399_n.jpg',
                     '/fotky/690642437_2048150482717159_4476028337354662794_n.jpg',
                     '/fotky/656641770_2014588699406671_1539245775353743900_n.jpg',
                     '/fotky/599942587_1937644943767714_2100756867510667252_n.jpg'
                 ].map((img, i) => (
-                    <div key={i} className="tech-border" style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
+                    <div key={i} className="tech-border" style={{ height: minimal ? '140px' : '200px', overflow: 'hidden', position: 'relative' }}>
                         <img src={img} alt={`Gallery ${i}`} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }} className="motion-blur" />
                     </div>
                 ))}
@@ -579,29 +627,31 @@ export const Gallery = () => (
     </section>
 );
 
-export const Leaderboard = () => (
-  <section id="leaderboard" style={{ padding: 'var(--space-xl) 0', backgroundColor: '#0c0f0f', position: 'relative' }}>
+export const Leaderboard = ({ minimal = false }: { minimal?: boolean }) => (
+  <section id="leaderboard" style={{ padding: minimal ? '0' : 'var(--space-xl) 0', backgroundColor: minimal ? 'transparent' : '#0c0f0f', position: 'relative' }}>
     <div className="container">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 'var(--space-lg)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: minimal ? 'var(--space-md)' : 'var(--space-lg)' }}>
         <div>
           <div className="tech-label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Activity size={14} /> LIVE_TELEMETRY</div>
-          <h2 style={{ fontSize: '3rem', fontWeight: 900, fontStyle: 'italic' }}>HALL OF FAME</h2>
+          <h2 style={{ fontSize: minimal ? '3.5rem' : '3rem', fontWeight: 950, fontStyle: 'italic', color: 'white' }}>HALL OF FAME</h2>
         </div>
-        <div style={{ textAlign: 'right' }}>
-          <div className="tech-label" style={{ color: 'rgba(248, 249, 249, 0.5)' }}>TRAŤOVÝ REKORD</div>
-          <div style={{ fontFamily: 'var(--font-tech)', fontSize: '1.5rem', color: 'var(--color-primary)', fontWeight: 700 }}>27.894s</div>
-        </div>
+        {!minimal && (
+          <div style={{ textAlign: 'right' }}>
+            <div className="tech-label" style={{ color: 'rgba(248, 249, 249, 0.5)' }}>TRAŤOVÝ REKORD</div>
+            <div style={{ fontFamily: 'var(--font-tech)', fontSize: '1.5rem', color: 'var(--color-primary)', fontWeight: 700 }}>27.894s</div>
+          </div>
+        )}
       </div>
       
-      <div className="tech-border" style={{ overflowX: 'auto', background: 'linear-gradient(180deg, var(--color-surface-elevated) 0%, var(--color-surface) 100%)' }}>
+      <div className="tech-border" style={{ overflowX: 'auto', background: minimal ? 'rgba(17, 20, 20, 0.8)' : 'linear-gradient(180deg, var(--color-surface-elevated) 0%, var(--color-surface) 100%)' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-tech)' }}>
           <thead>
             <tr style={{ textAlign: 'left', borderBottom: '2px solid var(--color-primary)', backgroundColor: 'rgba(0, 161, 156, 0.05)' }}>
-              <th style={{ padding: 'var(--space-md)', color: 'var(--color-primary)' }}>#</th>
-              <th style={{ padding: 'var(--space-md)' }}>PILOT_ID</th>
-              <th style={{ padding: 'var(--space-md)' }}>LAP_TIME</th>
-              <th style={{ padding: 'var(--space-md)' }}>DELTA</th>
-              <th style={{ padding: 'var(--space-md)' }}>S1 / S2</th>
+              <th style={{ padding: minimal ? '8px' : 'var(--space-md)', color: 'var(--color-primary)' }}>#</th>
+              <th style={{ padding: minimal ? '8px' : 'var(--space-md)' }}>PILOT_ID</th>
+              <th style={{ padding: minimal ? '8px' : 'var(--space-md)' }}>LAP_TIME</th>
+              {!minimal && <th style={{ padding: 'var(--space-md)' }}>DELTA</th>}
+              <th style={{ padding: minimal ? '8px' : 'var(--space-md)' }}>S1 / S2</th>
             </tr>
           </thead>
           <tbody>
@@ -613,11 +663,11 @@ export const Leaderboard = () => (
               { pos: '05', name: 'RACER_88', time: '29.450', gap: '+0.998', s: '12.7 / 16.7' },
             ].map((row, i) => (
               <tr key={i} style={{ borderBottom: '1px solid var(--color-accent-lines)', transition: 'background-color 0.2s' }}>
-                <td style={{ padding: 'var(--space-md)', color: 'var(--color-primary)', fontWeight: 800 }}>{row.pos}</td>
-                <td style={{ padding: 'var(--space-md)', fontWeight: 600 }}>{row.name}</td>
-                <td style={{ padding: 'var(--space-md)', color: 'var(--color-on-surface)' }}>{row.time}s</td>
-                <td style={{ padding: 'var(--space-md)', color: i === 0 ? 'var(--color-primary)' : '#ff3e3e' }}>{row.gap}</td>
-                <td style={{ padding: 'var(--space-md)', opacity: 0.5, fontSize: '0.8rem' }}>{row.s}</td>
+                <td style={{ padding: minimal ? '8px' : 'var(--space-md)', color: 'var(--color-primary)', fontWeight: 800 }}>{row.pos}</td>
+                <td style={{ padding: minimal ? '8px' : 'var(--space-md)', fontWeight: 600 }}>{row.name}</td>
+                <td style={{ padding: minimal ? '8px' : 'var(--space-md)', color: 'var(--color-on-surface)' }}>{row.time}s</td>
+                {!minimal && <td style={{ padding: 'var(--space-md)', color: i === 0 ? 'var(--color-primary)' : '#ff3e3e' }}>{row.gap}</td>}
+                <td style={{ padding: minimal ? '8px' : 'var(--space-md)', opacity: 0.5, fontSize: '0.8rem' }}>{row.s}</td>
               </tr>
             ))}
           </tbody>
@@ -627,23 +677,27 @@ export const Leaderboard = () => (
   </section>
 );
 
-export const Pricing = () => (
-  <section id="pricing" style={{ padding: 'var(--space-xl) 0', borderTop: '1px solid var(--color-accent-lines)', backgroundColor: 'var(--color-surface)' }}>
+export const Pricing = ({ minimal = false }: { minimal?: boolean }) => (
+  <section id="pricing" style={{ 
+    padding: minimal ? '0' : 'var(--space-xl) 0', 
+    borderTop: minimal ? 'none' : '1px solid var(--color-accent-lines)', 
+    backgroundColor: 'transparent' 
+  }}>
     <div className="container">
-      <div style={{ textAlign: 'center', marginBottom: 'var(--space-xl)' }}>
-        <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// SESSION_MODES</div>
-        <h2 style={{ fontSize: '3rem', fontWeight: 900, fontStyle: 'italic' }}>CENNÍK JÁZD</h2>
+      <div style={{ textAlign: 'center', marginBottom: minimal ? 'var(--space-md)' : 'var(--space-xl)' }}>
+        <h2 style={{ fontSize: minimal ? '3.5rem' : '3rem', fontWeight: 950, fontStyle: 'italic', color: 'white' }}>CENNÍK JÁZD</h2>
       </div>
       
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-lg)' }}>
         {[
-          { title: 'WARM-UP', time: '10 MIN', price: '9€', icon: <Zap size={32} /> },
-          { title: 'GRAND PRIX', time: '20 MIN', price: '16€', icon: <Trophy size={32} /> },
-          { title: 'ENDURANCE', time: '30 MIN', price: '23€', icon: <Activity size={32} /> },
+          { title: 'WARM-UP', time: '10 MIN', price: '9€', icon: <Zap size={minimal ? 48 : 32} /> },
+          { title: 'GRAND PRIX', time: '20 MIN', price: '16€', icon: <Trophy size={minimal ? 48 : 32} /> },
+          { title: 'ENDURANCE', time: '30 MIN', price: '23€', icon: <Activity size={minimal ? 48 : 32} /> },
         ].map((tier, i) => (
           <div key={i} className="tech-border" style={{ 
               padding: 'var(--space-lg)', 
-              backgroundColor: 'var(--color-surface-elevated)', 
+              backgroundColor: 'rgba(17, 20, 20, 0.8)', 
+              backdropFilter: 'blur(10px)',
               display: 'flex', 
               flexDirection: 'column', 
               alignItems: 'center', 
@@ -652,10 +706,10 @@ export const Pricing = () => (
               transition: 'transform 0.3s'
           }}>
             <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-md)' }}>{tier.icon}</div>
-            <div className="tech-label" style={{ marginBottom: 'var(--space-sm)' }}>{tier.title}</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>{tier.time}</div>
-            <div style={{ fontSize: '4rem', fontWeight: 900, margin: 'var(--space-md) 0', color: 'var(--color-primary)' }}>{tier.price}</div>
-            <button className="primary" style={{ width: '100%', fontWeight: 900 }}>REZERVOVAŤ</button>
+            <div className="tech-label" style={{ marginBottom: 'var(--space-sm)', fontSize: minimal ? '1rem' : 'inherit' }}>{tier.title}</div>
+            <div style={{ fontSize: minimal ? '2.5rem' : '1.5rem', fontWeight: 800 }}>{tier.time}</div>
+            <div style={{ fontSize: minimal ? '6rem' : '4rem', fontWeight: 900, margin: 'var(--space-md) 0', color: 'var(--color-primary)' }}>{tier.price}</div>
+            <button className="primary" style={{ width: '100%', fontWeight: 900, padding: minimal ? '20px' : 'inherit' }}>REZERVOVAŤ</button>
             {/* Corner tech element */}
             <div style={{ position: 'absolute', top: 0, right: 0, width: '30px', height: '30px', borderRight: '2px solid var(--color-primary)', borderTop: '2px solid var(--color-primary)' }}></div>
           </div>
@@ -665,66 +719,51 @@ export const Pricing = () => (
   </section>
 );
 
-export const Booking = () => (
-  <section id="booking" style={{ padding: 'var(--space-xl) 0', position: 'relative' }} className="checkered-pattern">
+export const Booking = ({ minimal = false }: { minimal?: boolean }) => (
+  <section id="booking" style={{ padding: minimal ? '0' : 'var(--space-xl) 0', position: 'relative' }} className={minimal ? "" : "checkered-pattern"}>
     <div className="container">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: 'var(--space-xl)', alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: minimal ? '1fr 1.2fr' : 'repeat(auto-fit, minmax(350px, 1fr))', gap: minimal ? 'var(--space-lg)' : 'var(--space-xl)', alignItems: 'center' }}>
         <div className="fade-in">
           <div className="tech-label" style={{ color: 'var(--color-primary)' }}>// RACE_CONTROL</div>
-          <h2 style={{ fontSize: '3rem', fontWeight: 900, marginBottom: 'var(--space-md)', fontStyle: 'italic' }}>NAPLÁNUJ JAZDU</h2>
-          <p style={{ opacity: 0.8, marginBottom: 'var(--space-lg)', fontSize: '1.1rem' }}>
+          <h2 style={{ fontSize: minimal ? '3.5rem' : '3rem', fontWeight: 950, fontStyle: 'italic', color: 'white', marginBottom: '10px' }}>NAPLÁNUJ JAZDU</h2>
+          <p style={{ opacity: 0.8, marginBottom: minimal ? '15px' : 'var(--space-lg)', fontSize: minimal ? '0.9rem' : '1.1rem' }}>
             Náš systém v reálnom čase monitoruje dostupnosť trate. Zarezervuj si svoj slot a vyhni sa čakaniu v boxe.
           </p>
-          <div style={{ display: 'grid', gap: 'var(--space-md)' }}>
+          <div style={{ display: 'grid', gap: minimal ? '8px' : 'var(--space-md)' }}>
             <div style={{ display: 'flex', gap: 'var(--space-md)' }}>
                 <div style={{ width: '4px', background: 'var(--color-primary)' }}></div>
                 <div>
-                    <div className="tech-label">ADRESA</div>
-                    <div style={{ fontWeight: 600 }}>Cukrovarská ulica 4, 979 01 Rimavská Sobota</div>
+                    <div className="tech-label" style={{ fontSize: minimal ? '0.5rem' : 'inherit' }}>ADRESA</div>
+                    <div style={{ fontWeight: 600, fontSize: minimal ? '0.8rem' : 'inherit' }}>Cukrovarská ulica 4, Rimavská Sobota</div>
                 </div>
             </div>
             <div style={{ display: 'flex', gap: 'var(--space-md)' }}>
                 <div style={{ width: '4px', background: 'var(--color-primary)' }}></div>
                 <div>
-                    <div className="tech-label">KONTAKT</div>
-                    <div style={{ fontWeight: 600 }}>0944 788 588</div>
-                </div>
-            </div>
-            <div style={{ display: 'flex', gap: 'var(--space-md)' }}>
-                <div style={{ width: '4px', background: '#ff3e3e' }}></div>
-                <div>
-                    <div className="tech-label">OTVÁRACIE HODINY</div>
-                    <div style={{ fontWeight: 600 }}>PO-ŠT, NE: 13:00 - 21:00</div>
-                    <div style={{ fontWeight: 600 }}>PI-SO: 11:00 - 22:00</div>
-                </div>
-            </div>
-            <div style={{ display: 'flex', gap: 'var(--space-md)', marginTop: 'var(--space-sm)' }}>
-                <div style={{ width: '4px', background: 'rgba(248, 249, 249, 0.3)' }}></div>
-                <div>
-                    <div className="tech-label">BEZPEČNOSŤ</div>
-                    <div style={{ fontSize: '0.8rem', opacity: 0.7 }}>Min. vek: 15 rokov | Min. výška: 150 cm</div>
+                    <div className="tech-label" style={{ fontSize: minimal ? '0.5rem' : 'inherit' }}>KONTAKT</div>
+                    <div style={{ fontWeight: 600, fontSize: minimal ? '0.8rem' : 'inherit' }}>0944 788 588</div>
                 </div>
             </div>
           </div>
         </div>
         
-        <div className="tech-border" style={{ padding: 'var(--space-lg)', backgroundColor: 'rgba(30, 34, 34, 0.95)', borderTop: '4px solid var(--color-primary)' }}>
-          <div style={{ display: 'grid', gap: 'var(--space-md)' }}>
+        <div className="tech-border" style={{ padding: minimal ? 'var(--space-md)' : 'var(--space-lg)', backgroundColor: 'rgba(30, 34, 34, 0.95)', borderTop: '4px solid var(--color-primary)' }}>
+          <div style={{ display: 'grid', gap: minimal ? '10px' : 'var(--space-md)' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)' }}>
                 <div>
-                    <label className="tech-label" style={{ display: 'block', marginBottom: '8px' }}>DÁTUM</label>
-                    <input type="date" style={{ width: '100%', background: 'var(--color-surface)', border: '1px solid var(--color-accent-lines)', color: 'white', padding: '14px', fontFamily: 'var(--font-tech)' }} />
+                    <label className="tech-label" style={{ display: 'block', marginBottom: '4px', fontSize: '0.6rem' }}>DÁTUM</label>
+                    <input type="date" style={{ width: '100%', background: 'var(--color-surface)', border: '1px solid var(--color-accent-lines)', color: 'white', padding: minimal ? '8px' : '14px', fontFamily: 'var(--font-tech)' }} />
                 </div>
                 <div>
-                    <label className="tech-label" style={{ display: 'block', marginBottom: '8px' }}>ČAS</label>
-                    <input type="time" style={{ width: '100%', background: 'var(--color-surface)', border: '1px solid var(--color-accent-lines)', color: 'white', padding: '14px', fontFamily: 'var(--font-tech)' }} />
+                    <label className="tech-label" style={{ display: 'block', marginBottom: '4px', fontSize: '0.6rem' }}>ČAS</label>
+                    <input type="time" style={{ width: '100%', background: 'var(--color-surface)', border: '1px solid var(--color-accent-lines)', color: 'white', padding: minimal ? '8px' : '14px', fontFamily: 'var(--font-tech)' }} />
                 </div>
             </div>
             <div>
-              <label className="tech-label" style={{ display: 'block', marginBottom: '8px' }}>PILOTI (POČET OSÔB)</label>
-              <input type="number" min="1" max="10" defaultValue="1" style={{ width: '100%', background: 'var(--color-surface)', border: '1px solid var(--color-accent-lines)', color: 'white', padding: '14px', fontFamily: 'var(--font-tech)' }} />
+              <label className="tech-label" style={{ display: 'block', marginBottom: '4px', fontSize: '0.6rem' }}>PILOTI</label>
+              <input type="number" min="1" max="10" defaultValue="1" style={{ width: '100%', background: 'var(--color-surface)', border: '1px solid var(--color-accent-lines)', color: 'white', padding: minimal ? '8px' : '14px', fontFamily: 'var(--font-tech)' }} />
             </div>
-            <button className="primary" style={{ marginTop: 'var(--space-md)', width: '100%', padding: '20px', fontSize: '1.2rem', fontWeight: 900 }}>VYŽIADAŤ SLOT</button>
+            <button className="primary" style={{ marginTop: '8px', width: '100%', padding: minimal ? '14px' : '20px', fontSize: minimal ? '1rem' : '1.2rem', fontWeight: 900 }}>VYŽIADAŤ SLOT</button>
           </div>
         </div>
       </div>
@@ -771,8 +810,6 @@ export default function BetaApp() {
       <Navbar />
       <main>
         <Hero />
-        <PitWalk />
-        <NavigationSection />
         <TechHighlights />
         <Curb side="left" />
         <Gallery />

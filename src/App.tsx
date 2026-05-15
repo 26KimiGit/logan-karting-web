@@ -183,7 +183,8 @@ const Hero = () => {
       style={{ 
         minHeight: '100vh', 
         display: 'flex', 
-        alignItems: 'center', 
+        alignItems: 'flex-start', 
+        paddingTop: '40px',
         position: 'relative', 
         overflow: 'hidden', 
         backgroundColor: '#0c0f0f' 
@@ -639,6 +640,15 @@ export default function App() {
         <Leaderboard />
         <Curb side="right" />
         <Pricing />
+        <Curb side="left" />
+        <Booking />
+        <Curb side="both" />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+ing />
         <Curb side="left" />
         <Booking />
         <Curb side="both" />
