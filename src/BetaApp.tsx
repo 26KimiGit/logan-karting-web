@@ -468,8 +468,8 @@ export const PitWalk = ({ activeGarage: externalActive, onActiveChange }: { acti
                 bottom: 0,
                 left: 0,
                 right: 0,
-                height: '100px',
-                background: 'linear-gradient(to top, rgba(5, 7, 7, 1) 0%, transparent 100%)',
+                height: '200px',
+                background: 'linear-gradient(to top, rgba(5, 7, 7, 1) 0%, rgba(5, 7, 7, 0.8) 20%, transparent 100%)',
                 pointerEvents: 'none',
                 zIndex: 55
               }}></div>
