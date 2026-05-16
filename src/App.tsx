@@ -195,7 +195,7 @@ const Hero = () => {
         <button 
           className="primary heartbeat" 
           onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
-          style={{ padding: '15px 30px', fontWeight: 950, boxShadow: '0 0 30px rgba(0, 161, 156, 0.4)', fontSize: '0.9rem' }}
+          style={{ padding: '15px 30px', fontWeight: 900, boxShadow: '0 0 30px rgba(0, 161, 156, 0.4)', fontSize: '0.9rem' }}
         >
           REZERVOVAŤ JAZDU
         </button>
@@ -265,7 +265,7 @@ const Hero = () => {
   );
 };
 
-const Curb = ({ side = 'both' }: { side?: string }) => (
+const Curb = ({ side = 'both' }) => (
   <div className="track-divider">
     <div className="edge-line"></div>
     {(side === 'left' || side === 'both') && <div className="corner-curb corner-curb-left"></div>}
@@ -579,6 +579,20 @@ const Booking = () => (
   </section>
 );
 
+const ContactMap = () => (
+  <section style={{ height: '400px', width: '100%', backgroundColor: 'var(--color-surface)', borderTop: '1px solid var(--color-accent-lines)' }}>
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2629.467471929311!2d20.0215!3d48.3845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473f6ff269a8448b%3A0xc3b4637e1966a345!2sLogan%20Karting%20RS!5e0!3m2!1ssk!2ssk!4v1715520000000!5m2!1ssk!2ssk" 
+      width="100%" 
+      height="100%" 
+      style={{ border: 0, filter: 'grayscale(1) invert(1) contrast(1.2) brightness(0.8)' }} 
+      allowFullScreen={true} 
+      loading="lazy" 
+      referrerPolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </section>
+);
+
 const Footer = () => (
   <footer style={{ padding: 'var(--space-xl) 0', borderTop: '1px solid var(--color-accent-lines)', backgroundColor: '#050707' }}>
     <div className="container">
@@ -626,6 +640,15 @@ export default function App() {
         <Leaderboard />
         <Curb side="right" />
         <Pricing />
+        <Curb side="left" />
+        <Booking />
+        <Curb side="both" />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+ing />
         <Curb side="left" />
         <Booking />
         <Curb side="both" />
