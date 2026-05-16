@@ -426,7 +426,8 @@ export const PitWalk = ({ activeGarage: externalActive, onActiveChange }: { acti
           msOverflowStyle: 'none',
           WebkitOverflowScrolling: 'touch',
           height: '100%',
-          backgroundColor: '#050707'
+          backgroundColor: '#050707',
+          scrollSnapType: 'x mandatory'
         }}
       >
         {garages.map((garage, i) => (
@@ -443,6 +444,7 @@ export const PitWalk = ({ activeGarage: externalActive, onActiveChange }: { acti
               cursor: activeGarage === null ? 'pointer' : 'default',
               transition: 'transform 1.0s cubic-bezier(0.4, 0, 0.2, 1)',
               transformOrigin: '55% 51.5%',
+              scrollSnapAlign: 'center',
               transform: activeGarage === i 
                 ? 'scale(1)' // Full size
                 : activeGarage !== null ? 'scale(0.8) opacity(0)' : 'scale(1)',
