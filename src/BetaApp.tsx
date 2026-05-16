@@ -461,6 +461,20 @@ export const PitWalk = ({ activeGarage: externalActive, onActiveChange }: { acti
               }} 
             />
 
+            {/* WATERMARK MASK - Dark gradient overlay at the bottom */}
+            {activeGarage === i && (
+              <div style={{
+                position: 'absolute',
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: '100px',
+                background: 'linear-gradient(to top, rgba(5, 7, 7, 1) 0%, transparent 100%)',
+                pointerEvents: 'none',
+                zIndex: 55
+              }}></div>
+            )}
+
             {/* LIVE CONTENT INSIDE THE OPENING - Stable, non-moving layer */}
             {garage.component && activeGarage === i && (
               <div style={{
